@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BagWorld - Premium Travel & Handbags</title>
+  
+  <!-- Font and Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --bg-color: #0c0d12;
+      --card-bg: rgba(21, 23, 33, 0.7);
+      --border-color: rgba(0, 242, 254, 0.15);
+      --accent-cyan: #00f2fe;
+      --accent-grad: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      background-image: radial-gradient(circle at 0% 100%, rgba(0, 242, 254, 0.05) 0%, transparent 40%);
+    }
+
+    header {
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(12, 13, 18, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cart-btn {
+      background: transparent;
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .cart-btn:hover {
+      background: var(--accent-grad);
+      color: #0c0d12;
+      border-color: transparent;
+      box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .shop-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .shop-header h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .shop-header p {
+      color: var(--text-muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-grad);
+      color: #0c0d12;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .bags-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .bag-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    .bag-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .bag-img-wrap {
+      height: 220px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #171a24;
+      padding: 15px;
+    }
+
+    .bag-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: transform 0.4s ease;
+    }
+
+    .bag-card:hover .bag-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .bag-info {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .bag-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .bag-cat {
+      font-size: 12px;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .bag-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .bag-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .add-btn {
+      background: var(--accent-grad);
+      color: #0c0d12;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .add-btn:hover {
+      box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">BagWorld</div>
+      <button class="cart-btn" onclick="alert('Bagworld cart features under development.')">
+        <i class="fa-solid fa-cart-shopping"></i> Bag (0)
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="shop-header">
+      <h2>Curated Baggage & Accessories</h2>
+      <p>Shop top collections of travel baggage, school packs, and designer handbags.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterCategory('All', this)">All Bags</button>
+      <button class="filter-btn" onclick="filterCategory('Travel', this)">Travel Bags</button>
+      <button class="filter-btn" onclick="filterCategory('School', this)">School Bags</button>
+      <button class="filter-btn" onclick="filterCategory('Handbag', this)">Hand Bags</button>
+      <button class="filter-btn" onclick="filterCategory('Sling', this)">Sling Bags</button>
+      <button class="filter-btn" onclick="filterCategory('Wallet', this)">Wallets & Purses</button>
+    </div>
+
+    <!-- Grid -->
+    <div class="bags-grid" id="bags-container"></div>
+  </main>
+
+  <script>
+    const BAGS = [
+      { id: 1, name: "Premium Explorer Duffle", category: "Travel", price: 3499, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500" },
+      { id: 2, name: "Smart Campus Backpack", category: "School", price: 1899, image: "https://images.unsplash.com/photo-1544816155-12df9643f363?w=500" },
+      { id: 3, name: "Classic Leather Handbag", category: "Handbag", price: 4299, image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500" },
+      { id: 4, name: "Sleek Sling Crossbody", category: "Sling", price: 1499, image: "https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?w=500" },
+      { id: 5, name: "Minimalist Leather Wallet", category: "Wallet", price: 999, image: "https://images.unsplash.com/photo-1627124718515-e01ff738e8f8?w=500" }
+    ];
+
+    let activeCategory = 'All';
+
+    function renderBags() {
+      const container = document.getElementById('bags-container');
+      container.innerHTML = '';
+
+      const filtered = activeCategory === 'All' ? BAGS : BAGS.filter(b => b.category === activeCategory);
+
+      filtered.forEach(bag => {
+        const card = document.createElement('div');
+        card.className = 'bag-card';
+        card.innerHTML = `
+          <div class="bag-img-wrap">
+            <img src="${bag.image}" alt="${bag.name}">
+          </div>
+          <div class="bag-info">
+            <span class="bag-cat">${bag.category}</span>
+            <h3 class="bag-title">${bag.name}</h3>
+            <div class="bag-footer">
+              <span class="bag-price">₹${bag.price}</span>
+              <button class="add-btn" onclick="alert('Added ${bag.name} to cart')">Add to Bag</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterCategory(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = category;
+      renderBags();
+    }
+
+    window.onload = () => {
+      renderBags();
+    };
+  </script>
+</body>
+</html>

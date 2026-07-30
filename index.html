@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team 3 - Multi-Project Showcase Portal</title>
+  
+  <!-- Font & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Styling -->
+  <style>
+    :root {
+      --bg-color: #0b0d17;
+      --card-bg: rgba(22, 28, 45, 0.45);
+      --card-hover-bg: rgba(28, 38, 62, 0.7);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      
+      --accent-cyan: #00f2fe;
+      --accent-blue: #4facfe;
+      --accent-purple: #805ad5;
+      
+      --active-glow: 0 0 20px rgba(0, 242, 254, 0.25);
+      --empty-glow: 0 0 10px rgba(255, 255, 255, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: radial-gradient(circle at 10% 20%, rgba(0, 242, 254, 0.06) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(128, 90, 213, 0.06) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px 20px 20px;
+      text-align: center;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 38px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #00f2fe 0%, #805ad5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+    }
+
+    .desc {
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px 80px 20px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .project-card.active::before {
+      background: linear-gradient(to right, var(--accent-cyan), var(--accent-blue));
+    }
+
+    .project-card.empty::before {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .project-card:hover {
+      background: var(--card-hover-bg);
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .project-card.active:hover {
+      border-color: rgba(0, 242, 254, 0.3);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), var(--active-glow);
+    }
+
+    .card-top {
+      margin-bottom: 20px;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .project-icon {
+      font-size: 28px;
+      color: var(--accent-cyan);
+    }
+
+    .project-card.empty .project-icon {
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .status-badge.live {
+      background: rgba(0, 242, 254, 0.12);
+      color: var(--accent-cyan);
+    }
+
+    .status-badge.dev {
+      background: rgba(128, 90, 213, 0.15);
+      color: #b794f4;
+    }
+
+    .status-badge.empty-status {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+    }
+
+    .project-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .owner-info {
+      font-size: 12px;
+      color: var(--accent-blue);
+      margin-bottom: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .project-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+      color: #0b0d17;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .launch-btn:hover {
+      box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .launch-btn.disabled {
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.3);
+      cursor: not-allowed;
+      border: 1px solid var(--border-color);
+      box-shadow: none;
+    }
+
+    .launch-btn.disabled:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .branch-tag {
+      position: absolute;
+      bottom: -15px;
+      right: -15px;
+      font-size: 60px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.02);
+      pointer-events: none;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="subtitle">MERN Stack Showcase Hub</div>
+    <h1>Team 3 project Portal</h1>
+    <p class="desc">A centralized showcase portal presenting different application modules developed by Team 3. Projects that do not contain custom files remain empty.</p>
+  </header>
+
+  <main>
+    <div class="dashboard-grid">
+      <!-- Card 1: Movies (CineBook) -->
+      <div class="project-card active">
+        <div class="card-top">
+          <div class="project-header">
+            <i class="fa-solid fa-ticket project-icon"></i>
+            <span class="status-badge live">Live & Online</span>
+          </div>
+          <h2 class="project-title">CineBook Booking Platform</h2>
+          <div class="owner-info">Branch: movies</div>
+          <p class="project-desc">A premium movie ticketing platform featuring full seat selection grids, snacks shops, GST invoice calculations, receipt downloads, and admin dashboards.</p>
+        </div>
+        <a href="./movie_booking.html" class="launch-btn">
+          Launch App <i class="fa-solid fa-up-right-from-square"></i>
+        </a>
+        <div class="branch-tag">Movies</div>
+      </div>
+
+      <!-- Card 2: Cosmetics (Prathap) -->
+      <div class="project-card active">
+        <div class="card-top">
+          <div class="project-header">
+            <i class="fa-solid fa-sparkles project-icon" style="color: var(--accent-purple)"></i>
+            <span class="status-badge live">Live & Online</span>
+          </div>
+          <h2 class="project-title">Aura Cosmetics & Perfumes</h2>
+          <div class="owner-info">Branch: Prathap</div>
+          <p class="project-desc">Premium online fragrance store interface with search modules, categorization selectors, and cart utilities.</p>
+        </div>
+        <a href="./cosmetics.html" class="launch-btn">
+          Launch App <i class="fa-solid fa-up-right-from-square"></i>
+        </a>
+        <div class="branch-tag" style="color: rgba(128, 90, 213, 0.02)">Prathap</div>
+      </div>
+
+      <!-- Card 3: Fazeela Bookshop -->
+      <div class="project-card active">
+        <div class="card-top">
+          <div class="project-header">
+            <i class="fa-solid fa-book-open project-icon" style="color: #4facfe"></i>
+            <span class="status-badge live">Live & Online</span>
+          </div>
+          <h2 class="project-title">BookHub Online Bookshop</h2>
+          <div class="owner-info">Branch: Fazeela</div>
+          <p class="project-desc">Interactive online library store showcasing best-seller categories, authors, search logs, and checkout counters.</p>
+        </div>
+        <a href="./bookshop.html" class="launch-btn">
+          Launch App <i class="fa-solid fa-up-right-from-square"></i>
+        </a>
+        <div class="branch-tag">Fazeela</div>
+      </div>
+
+      <!-- Card 4: Shoes Store (shoes) -->
+      <div class="project-card active">
+        <div class="card-top">
+          <div class="project-header">
+            <i class="fa-solid fa-shoe-prints project-icon" style="color: #ff3366"></i>
+            <span class="status-badge live">Live & Online</span>
+          </div>
+          <h2 class="project-title">StepUp Sneakers Store</h2>
+          <div class="owner-info">Branch: shoes</div>
+          <p class="project-desc">Premium sneakers storefront highlighting Air Max, Adidas Ultraboosts, and Puma sneakers with cart drawers.</p>
+        </div>
+        <a href="./shoes.html" class="launch-btn">
+          Launch App <i class="fa-solid fa-up-right-from-square"></i>
+        </a>
+        <div class="branch-tag">Shoes</div>
+      </div>
+
+      <!-- Card 5: Bagworld Store (aqsa-bagworld) -->
+      <div class="project-card active">
+        <div class="card-top">
+          <div class="project-header">
+            <i class="fa-solid fa-bag-shopping project-icon" style="color: var(--accent-cyan)"></i>
+            <span class="status-badge live">Live & Online</span>
+          </div>
+          <h2 class="project-title">Aqsa Bagworld</h2>
+          <div class="owner-info">Branch: aqsa-bagworld</div>
+          <p class="project-desc">Designer bags, travel baggage, backpacks, sling bags, and purses storefront showcasing layouts.</p>
+        </div>
+        <a href="./bagworld.html" class="launch-btn">
+          Launch App <i class="fa-solid fa-up-right-from-square"></i>
+        </a>
+        <div class="branch-tag">Bags</div>
+      </div>
+
+      <!-- Card 6: Sports Store (sports) -->
+      <div class="project-card active">
+        <div class="card-top">
+          <div class="project-header">
+            <i class="fa-solid fa-baseball-bat-ball project-icon" style="color: #66fcf1"></i>
+            <span class="status-badge live">Live & Online</span>
+          </div>
+          <h2 class="project-title">Sports Hub Showcase</h2>
+          <div class="owner-info">Branch: sports</div>
+          <p class="project-desc">High-performance athletic gear catalog featuring willow cricket bats, leather match balls, and tennis rackets.</p>
+        </div>
+        <a href="./sports.html" class="launch-btn">
+          Launch App <i class="fa-solid fa-up-right-from-square"></i>
+        </a>
+        <div class="branch-tag">Sports</div>
+      </div>
+
+      <!-- Card 7: Ice Cream (icecreams/afreen) -->
+      <div class="project-card active">
+        <div class="card-top">
+          <div class="project-header">
+            <i class="fa-solid fa-ice-cream project-icon" style="color: #ff69b4"></i>
+            <span class="status-badge live">Live & Online</span>
+          </div>
+          <h2 class="project-title">Gelato Hub Parlor</h2>
+          <div class="owner-info">Branch: icecreams / afreen</div>
+          <p class="project-desc">Artisanal gelato whipped ice cream scoop selections featuring Belgian Chocolate, Mango, and Mint Chip.</p>
+        </div>
+        <a href="./icecreams.html" class="launch-btn">
+          Launch App <i class="fa-solid fa-up-right-from-square"></i>
+        </a>
+        <div class="branch-tag">Ice</div>
+      </div>
+
+      <!-- Card 8: Chocolates (Empty) -->
+      <div class="project-card empty">
+        <div class="card-top">
+          <div class="project-header">
+            <i class="fa-solid fa-cookie-bite project-icon"></i>
+            <span class="status-badge empty-status">No Data</span>
+          </div>
+          <h2 class="project-title">Chocolates Store</h2>
+          <div class="owner-info">Branch: Chocolates</div>
+          <p class="project-desc">Teammate branch initialized on GitHub. No project files have been pushed yet.</p>
+        </div>
+        <button class="launch-btn disabled" disabled>Coming Soon</button>
+        <div class="branch-tag">Choc</div>
+      </div>
+
+      <!-- Card 9: Yuvadharshan (Empty) -->
+      <div class="project-card empty">
+        <div class="card-top">
+          <div class="project-header">
+            <i class="fa-solid fa-user-ninja project-icon"></i>
+            <span class="status-badge empty-status">No Data</span>
+          </div>
+          <h2 class="project-title">Yuvadharshan Space</h2>
+          <div class="owner-info">Branch: Yuvadharshan</div>
+          <p class="project-desc">Teammate branch initialized on GitHub. No project files have been pushed yet.</p>
+        </div>
+        <button class="launch-btn disabled" disabled>Coming Soon</button>
+        <div class="branch-tag">Yuva</div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
